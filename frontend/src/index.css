@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-[#0a0a0a] text-white font-sans antialiased;
+  }
+
+  /* Fix white autofill background on all inputs */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #0a0a0a inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Global input/textarea/select defaults */
+  input, textarea, select {
+    background-color: #0a0a0a;
+    color: #ffffff;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #4b5563;
+  }
+
+  /* Dark calendar/time picker icons */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 3px; }
+}
+
+@layer components {
+  .input-dark {
+    @apply w-full bg-[#0a0a0a] border border-[#333] rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-red-600 transition;
+  }
+  .select-dark {
+    @apply w-full bg-[#0a0a0a] border border-[#333] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-red-600 transition;
+  }
+  .textarea-dark {
+    @apply w-full bg-[#0a0a0a] border border-[#333] rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-red-600 transition resize-none;
+  }
+  .label-dark {
+    @apply text-sm font-medium text-gray-400 block mb-1.5;
+  }
+  .card-dark {
+    @apply bg-[#111] border border-[#222] rounded-2xl;
+  }
+}
+
+@layer components {
+  .input-dark {
+    @apply w-full bg-[#1a1a1a] border border-[#3a3a3a] rounded-xl px-4 py-3 text-white text-sm
+           focus:outline-none focus:border-red-600 focus:bg-[#1e1e1e]
+           placeholder-gray-600 transition
+           hover:border-[#555];
+  }
+  .select-dark {
+    @apply w-full bg-[#1a1a1a] border border-[#3a3a3a] rounded-xl px-4 py-3 text-white text-sm
+           focus:outline-none focus:border-red-600
+           transition hover:border-[#555];
+  }
+  .textarea-dark {
+    @apply w-full bg-[#1a1a1a] border border-[#3a3a3a] rounded-xl px-4 py-3 text-white text-sm
+           focus:outline-none focus:border-red-600 focus:bg-[#1e1e1e]
+           placeholder-gray-600 transition resize-none
+           hover:border-[#555];
+  }
+}

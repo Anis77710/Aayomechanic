@@ -23,9 +23,6 @@ npm run seed      # Seeds services catalogue + default admin account
 npm run dev       # Starts server on http://localhost:5000
 ```
 
-Default admin credentials after seeding:
-- Email: `admin@aayomechanic.com`
-- Password: `Admin@1234`
 
 ### 2. Frontend Setup
 

@@ -12,6 +12,12 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:5000',
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('error', (err) => {
+            // Suppress ECONNREFUSED noise during backend startup
+            if (err.code !== 'ECONNREFUSED') console.error(err);
+          });
+        },
       }
     }
   }
